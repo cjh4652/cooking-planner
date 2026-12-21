@@ -1,0 +1,6 @@
+.env.local
+__pycache__/
+*.pyc
+tools/remote-demo/*.exe
+tools/remote-demo/*.log
+tools/remote-demo/*.pid
