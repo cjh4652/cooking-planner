@@ -1,0 +1,146 @@
+<view class="page-shell home">
+  <view class="masthead">
+    <view>
+      <text class="eyebrow">SMART MEAL PLAN</text>
+      <text class="masthead__title">今晚，吃点什么？</text>
+    </view>
+    <button class="seal" bindtap="openMenu" aria-label="查看本周菜单">
+      <text>灶</text>
+    </button>
+  </view>
+
+  <button class="connection" bindtap="editServer">
+    <view class="connection__dot {{error ? 'connection__dot--bad' : ''}}"></view>
+    <text class="connection__label">{{error ? '服务未连接' : '本机服务已连接'}}</text>
+    <text class="connection__url">{{baseUrl}}</text>
+  </button>
+
+  <view wx:if="{{featured}}" class="draw">
+    <view class="draw__top">
+      <text class="draw__kicker">今天翻到的牌</text>
+      <text class="draw__meta">{{featured.category}} · {{featured.minutes}} 分钟</text>
+    </view>
+    <view class="draw__body" bindtap="openFeatured">
+      <view class="draw__copy">
+        <text class="draw__name">{{featured.name}}</text>
+        <text class="draw__story">{{featured.story}}</text>
+        <view class="draw__stats">
+          <text>¥{{featured.costText}} 自制</text>
+          <text>省 ¥{{featured.savedText}}</text>
+          <text>{{featured.portion_label}}</text>
+        </view>
+      </view>
+      <view class="draw__emoji">{{featured.emoji}}</view>
+    </view>
+    <view class="draw__actions">
+      <button class="draw__again" loading="{{randomLoading}}" bindtap="pickDish">再抽一张</button>
+      <button class="draw__open" bindtap="openFeatured">看看怎么做</button>
+    </view>
+  </view>
+  <view wx:else class="draw draw--loading skeleton"></view>
+
+  <view class="search">
+    <text class="search__icon">⌕</text>
+    <input
+      class="search__input"
+      value="{{query}}"
+      placeholder="搜菜名、食材或口味"
+      confirm-type="search"
+      bindinput="onQueryInput"
+      bindconfirm="onSearch"
+    />
+    <button class="search__btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="filters">
+    <scroll-view class="filter-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="filter-row">
+        <button
+          class="filter-chip {{category === '' ? 'filter-chip--on' : ''}}"
+          data-value=""
+          bindtap="chooseCategory"
+        >全部</button>
+        <button
+          wx:for="{{categories}}"
+          wx:key="*this"
+          class="filter-chip {{category === item ? 'filter-chip--on' : ''}}"
+          data-value="{{item}}"
+          bindtap="chooseCategory"
+        >{{item}}</button>
+      </view>
+    </scroll-view>
+    <view class="quick-settings">
+      <view class="people">
+        <text class="quick-settings__label">人数</text>
+        <button
+          wx:for="{{peopleOptions}}"
+          wx:key="*this"
+          class="mini-choice {{people === item ? 'mini-choice--on' : ''}}"
+          data-value="{{item}}"
+          bindtap="choosePeople"
+        >{{item}}人</button>
+      </view>
+      <view class="portion">
+        <text class="quick-settings__label">份量</text>
+        <button
+          wx:for="{{portions}}"
+          wx:key="key"
+          class="mini-choice {{portion === item.key ? 'mini-choice--on' : ''}}"
+          data-value="{{item.key}}"
+          bindtap="choosePortion"
+        >{{item.label}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view>
+      <text class="section-head__kicker">本地菜谱库</text>
+      <text class="section-head__title">共 {{count}} 道</text>
+    </view>
+    <button class="section-head__menu" bindtap="openMenu">排本周 →</button>
+  </view>
+
+  <view wx:if="{{error}}" class="offline">
+    <text class="offline__title">页面需要连接本机 8017</text>
+    <text class="offline__text">{{error}}</text>
+    <button class="quiet-btn offline__button" bindtap="editServer">修改服务地址</button>
+  </view>
+
+  <view wx:elif="{{loading}}" class="dish-grid">
+    <view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="dish-card skeleton"></view>
+  </view>
+
+  <view wx:elif="{{dishes.length}}" class="dish-grid">
+    <button
+      wx:for="{{dishes}}"
+      wx:key="id"
+      class="dish-card"
+      data-id="{{item.id}}"
+      bindtap="openDish"
+    >
+      <view class="dish-card__media">
+        <view class="dish-card__emoji">{{item.emoji}}</view>
+        <text class="dish-card__time">{{item.minutes}}′</text>
+      </view>
+      <view class="dish-card__body">
+        <text class="dish-card__name">{{item.name}}</text>
+        <text class="dish-card__story">{{item.story}}</text>
+        <view class="dish-card__foot">
+          <text class="dish-card__cost">¥{{item.costText}}</text>
+          <text class="dish-card__portion">{{item.portion_label}} · {{item.category}}</text>
+        </view>
+      </view>
+    </button>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text class="empty-state__mark">无</text>
+    <text class="empty-state__title">没找到合适的菜</text>
+    <text class="empty-state__text">换个关键词，或把分类切回“全部”。</text>
+  </view>
+
+  <button wx:if="{{hasMore}}" class="quiet-btn load-more" bindtap="loadMore">
+    再看 24 道
+  </button>
+</view>

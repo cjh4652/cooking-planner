@@ -1,0 +1,79 @@
+<view class="page-shell shopping">
+  <view class="shop-head">
+    <view>
+      <text class="eyebrow">MARKET LIST</text>
+      <text class="shop-head__title">照单买，</text>
+      <text class="shop-head__title">不绕菜场。</text>
+    </view>
+    <view wx:if="{{state}}" class="shop-head__progress">
+      <text class="shop-head__progress-num">{{checkedCount}}</text>
+      <text class="shop-head__progress-den">/{{items.length}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="shop-error">
+    <text>{{error}}</text>
+    <button bindtap="loadShopping">重试</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="shop-loading skeleton"></view>
+
+  <block wx:elif="{{state}}">
+    <view class="saving">
+      <view class="saving__main">
+        <text class="saving__label">这周大概省下</text>
+        <text class="saving__number">¥{{savedText}}</text>
+      </view>
+      <view class="saving__detail">
+        <text>自制 ¥{{totalText}}</text>
+        <text>外卖约 ¥{{takeoutText}}</text>
+      </view>
+    </view>
+
+    <view class="shop-toolbar">
+      <view>
+        <text class="shop-toolbar__title">{{state.shopping.length}} 样食材</text>
+        <text class="shop-toolbar__sub">前 20rpx 是每样食材来自哪几道菜</text>
+      </view>
+      <button class="shop-toolbar__copy" bindtap="copyList">复制清单</button>
+    </view>
+
+    <view class="shop-list">
+      <button
+        wx:for="{{items}}"
+        wx:key="storageKey"
+        class="shop-item {{item.checked ? 'shop-item--done' : ''}}"
+        data-index="{{item.index}}"
+        bindtap="toggleItem"
+      >
+        <view class="check {{item.checked ? 'check--on' : ''}}">
+          <text wx:if="{{item.checked}}">✓</text>
+        </view>
+        <view class="shop-item__copy">
+          <view class="shop-item__line">
+            <text class="shop-item__name">{{item.name}}</text>
+            <text class="shop-item__qty">{{item.qtyText}}{{item.unit}}</text>
+          </view>
+          <text class="shop-item__sources">{{item.sources}}</text>
+        </view>
+        <text class="shop-item__cost">¥{{item.costText}}</text>
+      </button>
+    </view>
+
+    <view class="shop-footnote">
+      <text>方案 #{{state.plan_id}}</text>
+      <text>·</text>
+      <text>{{state.rounds.length}} 轮编排</text>
+      <text>·</text>
+      <text>{{state.passed ? '终稿 0 违反' : '尚有红灯'}}</text>
+    </view>
+    <button class="quiet-btn shop-menu-btn" bindtap="openMenu">查看本周菜单</button>
+  </block>
+
+  <view wx:else class="empty-state">
+    <text class="empty-state__mark">篮</text>
+    <text class="empty-state__title">清单还是空的</text>
+    <text class="empty-state__text">先在“本周菜单”生成一版方案，采购清单会按菜和用量自动汇总。</text>
+    <button class="primary-btn empty-state__button" bindtap="openMenu">去排菜单</button>
+  </view>
+</view>

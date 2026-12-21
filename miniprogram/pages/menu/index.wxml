@@ -1,0 +1,97 @@
+<view class="page-shell menu">
+  <view class="menu-head">
+    <text class="eyebrow">WEEKLY TABLE</text>
+    <text class="menu-head__title">这一周，</text>
+    <text class="menu-head__title">顿顿有安排。</text>
+    <text class="menu-head__lead">先说预算、人数和忌口，再由编排、评审、独立检查三道关把菜单落到一桌菜。</text>
+  </view>
+
+  <view wx:if="{{error}}" class="notice notice--error">
+    <text>{{error}}</text>
+    <button class="notice__action" bindtap="loadState">重试</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-card skeleton"></view>
+
+  <block wx:elif="{{state}}">
+    <view class="overview">
+      <view class="overview__top">
+        <view>
+          <text class="overview__label">本周自制</text>
+          <text class="overview__number">¥{{costText}}</text>
+        </view>
+        <view class="stamp {{state.passed ? 'stamp--good' : 'stamp--warn'}}">
+          <text>{{state.passed ? '已通过' : '待复核'}}</text>
+          <text class="stamp__sub">CHECKER</text>
+        </view>
+      </view>
+      <view class="overview__meter">
+        <view
+          class="overview__fill"
+          style="width: {{budgetUsed}}%"
+        ></view>
+      </view>
+      <view class="overview__facts">
+        <view>
+          <text class="overview__fact-num">{{state.menu.length}}</text>
+          <text class="overview__fact-label">顿饭</text>
+        </view>
+        <view>
+          <text class="overview__fact-num">¥{{budgetText}}</text>
+          <text class="overview__fact-label">周预算</text>
+        </view>
+        <view>
+          <text class="overview__fact-num">{{roundCount}}</text>
+          <text class="overview__fact-label">轮编排</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="constraint-row">
+      <text class="pill">过敏原 {{allergenText}}</text>
+      <text class="pill">单餐 ≤ {{state.constraints.max_minutes_per_meal}} 分</text>
+      <text class="pill">辣度 ≤ {{state.constraints.max_spicy}}</text>
+    </view>
+
+    <view class="week-list">
+      <view wx:for="{{dayGroups}}" wx:key="n" class="day">
+        <view class="day__side">
+          <text class="day__short">{{item.short}}</text>
+          <text class="day__label">{{item.label}}</text>
+        </view>
+        <view class="day__main">
+          <view wx:if="{{!item.meals.length}}" class="day__empty">这天没有安排</view>
+          <button
+            wx:for="{{item.meals}}"
+            wx:for-item="meal"
+            wx:key="recipe_id"
+            class="meal"
+            data-id="{{meal.recipe_id}}"
+            data-people="{{meal.serving_base}}"
+            data-portion="standard"
+            bindtap="openDish"
+          >
+            <view class="meal__slot">{{meal.slot}}</view>
+            <view class="meal__copy">
+              <text class="meal__name">{{meal.name}}</text>
+              <text class="meal__meta">{{meal.minutes}} 分钟 · ¥{{meal.cost}}</text>
+            </view>
+            <text class="meal__arrow">↗</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-actions">
+      <button class="quiet-btn" bindtap="generate" loading="{{generating}}">重新排一周</button>
+      <button class="primary-btn" bindtap="goShopping">去采购</button>
+    </view>
+  </block>
+
+  <view wx:else class="empty-state menu-empty">
+    <text class="empty-state__mark">周</text>
+    <text class="empty-state__title">还没排这一周</text>
+    <text class="empty-state__text">用固定种子生成第一版菜单。生成与检查分开，终稿违规数会显示为零。</text>
+    <button class="primary-btn empty-state__button" bindtap="generate" loading="{{generating}}">生成本周菜单</button>
+  </view>
+</view>

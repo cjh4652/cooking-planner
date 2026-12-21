@@ -1,0 +1,145 @@
+page {
+  --paper: #f4efe4;
+  --paper-light: #fbf8f1;
+  --ink: #29251f;
+  --muted: #81786c;
+  --tomato: #b8432b;
+  --gold: #c68f45;
+  --sage: #6f835b;
+  --line: rgba(77, 65, 49, 0.12);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+view,
+text,
+button,
+input,
+scroll-view,
+image {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: normal;
+  background: transparent;
+  color: inherit;
+}
+
+button::after {
+  border: 0;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 56rpx;
+}
+
+.eyebrow {
+  color: var(--tomato);
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.54);
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84rpx;
+  padding: 0 30rpx;
+  border-radius: 22rpx;
+  background: var(--ink);
+  color: var(--paper-light);
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.quiet-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76rpx;
+  padding: 0 26rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--ink);
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 80rpx 36rpx;
+  border: 1rpx dashed rgba(77, 65, 49, 0.22);
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.32);
+  text-align: center;
+}
+
+.empty-state__mark {
+  display: block;
+  margin-bottom: 18rpx;
+  color: var(--gold);
+  font-family: "STSong", serif;
+  font-size: 72rpx;
+  font-weight: 700;
+}
+
+.empty-state__title {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.empty-state__text {
+  display: block;
+  color: var(--muted);
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.skeleton {
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+  content: "";
+  animation: shimmer 1.25s infinite;
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

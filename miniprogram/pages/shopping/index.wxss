@@ -1,0 +1,248 @@
+.shopping {
+  padding-top: 40rpx;
+}
+
+.shop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+
+.shop-head__title {
+  display: block;
+  margin-top: 0;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 58rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
+  line-height: 1.14;
+}
+
+.shop-head__title + .shop-head__title {
+  margin-top: 10rpx;
+}
+
+.shop-head__progress {
+  display: flex;
+  align-items: baseline;
+  padding-top: 25rpx;
+  color: var(--tomato);
+}
+
+.shop-head__progress-num {
+  font-family: Georgia, serif;
+  font-size: 56rpx;
+  font-weight: 700;
+}
+
+.shop-head__progress-den {
+  font-size: 20rpx;
+}
+
+.shop-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+  padding: 20rpx;
+  border-radius: 18rpx;
+  background: rgba(184, 67, 43, 0.075);
+  color: var(--tomato);
+  font-size: 21rpx;
+}
+
+.shop-loading {
+  height: 600rpx;
+  border-radius: 30rpx;
+}
+
+.saving {
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  padding: 30rpx;
+  border-radius: 30rpx;
+  background: var(--sage);
+  box-shadow: 0 22rpx 48rpx rgba(78, 94, 61, 0.2);
+  color: white;
+}
+
+.saving::after {
+  position: absolute;
+  right: -50rpx;
+  bottom: -120rpx;
+  width: 260rpx;
+  height: 260rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  content: "";
+}
+
+.saving__label,
+.saving__number {
+  display: block;
+}
+
+.saving__label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20rpx;
+}
+
+.saving__number {
+  margin-top: 2rpx;
+  font-family: Georgia, serif;
+  font-size: 68rpx;
+  font-weight: 700;
+}
+
+.saving__detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1rpx solid rgba(255, 255, 255, 0.18);
+  padding-left: 26rpx;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 20rpx;
+  line-height: 1.9;
+}
+
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 36rpx 0 18rpx;
+}
+
+.shop-toolbar__title,
+.shop-toolbar__sub {
+  display: block;
+}
+
+.shop-toolbar__title {
+  font-family: "STSong", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.shop-toolbar__sub {
+  margin-top: 5rpx;
+  color: var(--muted);
+  font-size: 17rpx;
+}
+
+.shop-toolbar__copy {
+  padding: 12rpx 0 12rpx 20rpx;
+  color: var(--tomato);
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.shop-list {
+  overflow: hidden;
+  border: 1rpx solid var(--line);
+  border-radius: 26rpx;
+  background: var(--paper-light);
+}
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 102rpx;
+  padding: 17rpx 20rpx;
+  border-bottom: 1rpx solid var(--line);
+  text-align: left;
+}
+
+.shop-item:last-child {
+  border-bottom: 0;
+}
+
+.shop-item--done {
+  background: rgba(111, 131, 91, 0.05);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38rpx;
+  width: 38rpx;
+  height: 38rpx;
+  margin-right: 16rpx;
+  border: 1rpx solid rgba(77, 65, 49, 0.28);
+  border-radius: 11rpx;
+  color: white;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.check--on {
+  border-color: var(--sage);
+  background: var(--sage);
+}
+
+.shop-item__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-item__line {
+  display: flex;
+  align-items: baseline;
+}
+
+.shop-item__name {
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shop-item--done .shop-item__name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.shop-item__qty {
+  margin-left: 9rpx;
+  color: var(--muted);
+  font-size: 19rpx;
+}
+
+.shop-item__sources {
+  display: block;
+  overflow: hidden;
+  margin-top: 5rpx;
+  color: var(--muted);
+  font-size: 18rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shop-item__cost {
+  margin-left: 12rpx;
+  color: var(--muted);
+  font-family: Georgia, serif;
+  font-size: 21rpx;
+}
+
+.shop-footnote {
+  display: flex;
+  justify-content: center;
+  gap: 8rpx;
+  margin-top: 22rpx;
+  color: var(--muted);
+  font-size: 18rpx;
+}
+
+.shop-menu-btn {
+  margin-top: 30rpx;
+}
+
+.empty-state__button {
+  margin-top: 28rpx;
+}

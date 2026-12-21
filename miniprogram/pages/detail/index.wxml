@@ -1,0 +1,115 @@
+<view wx:if="{{loading}}" class="page-shell detail-loading">
+  <view class="detail-loading__hero skeleton"></view>
+  <view class="detail-loading__line skeleton"></view>
+  <view class="detail-loading__line detail-loading__line--short skeleton"></view>
+</view>
+
+<view wx:elif="{{error}}" class="page-shell">
+  <view class="empty-state">
+    <text class="empty-state__mark">!</text>
+    <text class="empty-state__title">这道菜没打开</text>
+    <text class="empty-state__text">{{error}}</text>
+    <button class="primary-btn detail-error-button" bindtap="loadDish">重试</button>
+  </view>
+</view>
+
+<view wx:elif="{{dish}}" class="detail">
+  <view class="hero">
+    <view class="hero__emoji">{{dish.emoji}}</view>
+    <view class="hero__shade"></view>
+    <view class="hero__copy">
+      <text class="hero__category">{{dish.category}} · {{difficultyText}}</text>
+      <text class="hero__name">{{dish.name}}</text>
+      <text class="hero__story">{{dish.story}}</text>
+      <view class="hero__chips">
+        <text>{{dish.minutes}} 分钟</text>
+        <text>{{dish.kcal}} kcal</text>
+        <text>{{dish.portion_label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-shell detail-body">
+    <view class="portion-panel">
+      <view class="portion-panel__head">
+        <view>
+          <text class="portion-panel__label">按几个人做</text>
+          <text class="portion-panel__note">{{dish.portion_label}} · 食材用量已随人数换算</text>
+        </view>
+        <text class="portion-panel__mult">×{{dish.compare.multiplier}}</text>
+      </view>
+      <view class="choice-line">
+        <button
+          wx:for="{{peopleOptions}}"
+          wx:key="*this"
+          class="choice {{people === item ? 'choice--on' : ''}}"
+          data-value="{{item}}"
+          bindtap="choosePeople"
+        >{{item}}人</button>
+      </view>
+      <view class="choice-line choice-line--portion">
+        <button
+          wx:for="{{portions}}"
+          wx:key="key"
+          class="choice {{portion === item.key ? 'choice--on' : ''}}"
+          data-value="{{item.key}}"
+          bindtap="choosePortion"
+        >{{item.label}}</button>
+      </view>
+    </view>
+
+    <view class="money-strip">
+      <view class="money-strip__main">
+        <text class="money-strip__label">自制成本</text>
+        <text class="money-strip__number">¥{{costText}}</text>
+      </view>
+      <view class="money-strip__compare">
+        <text>同分量外卖 ¥{{takeoutText}}</text>
+        <text class="money-strip__saved">省下 ¥{{savedText}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section__head">
+        <text class="section__kicker">MISE EN PLACE</text>
+        <text class="section__title">备料</text>
+        <text class="section__count">{{dish.ingredients.length}} 样</text>
+      </view>
+      <view class="ingredients">
+        <view wx:for="{{dish.ingredients}}" wx:key="name" class="ingredient">
+          <view>
+            <text class="ingredient__name">{{item.name}}</text>
+            <text wx:if="{{item.allergenText}}" class="ingredient__warning">含 {{item.allergenText}}</text>
+          </view>
+          <text class="ingredient__qty">{{item.qtyText}}{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section__head">
+        <text class="section__kicker">COOK WITH ME</text>
+        <text class="section__title">开火</text>
+        <text class="section__count">{{dish.minutes}} 分钟</text>
+      </view>
+      <view class="steps">
+        <view wx:for="{{dish.steps}}" wx:key="n" class="step">
+          <text class="step__n">{{item.n}}</text>
+          <text class="step__text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="seasoning-note">
+      <text class="seasoning-note__title">这版口味参数</text>
+      <view class="seasoning-note__row">
+        <text>盐 {{dish.seasonings.salt_g}}g</text>
+        <text>油 {{dish.seasonings.oil_ml}}ml</text>
+        <text>辣度 {{dish.seasonings.spicy}}/5</text>
+      </view>
+      <text class="seasoning-note__body">反馈会写回这些参数，不只是一句备注。下次排到同一道菜，味道会跟着改。</text>
+    </view>
+
+    <button class="primary-btn detail-menu-button" bindtap="openMenu">回到本周菜单</button>
+  </view>
+</view>
